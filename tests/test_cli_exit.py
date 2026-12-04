@@ -12,12 +12,12 @@ GOOD_ANSWER = '{"draft": "Thanks for the note — that is fair.", "sentiment": "
 
 
 def write_json(tmp_path, name, value):
-    with open(os.path.join(str(tmp), name), "w", encoding="utf-8") as fh:
+    with open(os.path.join(str(tmp_path), name), "w", encoding="utf-8") as fh:
         json.dump(value, fh)
 
 
 def write_text(tmp_path, name, value):
-    with open(os.path.join(str(tmp), name), "w", encoding="utf-8") as fh:
+    with open(os.path.join(str(tmp_path), name), "w", encoding="utf-8") as fh:
         fh.write(value)
 
 
