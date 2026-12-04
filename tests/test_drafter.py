@@ -33,7 +33,7 @@ def test_plain_text_output_is_not_read_as_an_answer():
 
 
 def test_a_missing_confidence_is_not_read_and_is_not_defaulted():
-    code, report = draft(REVIEW, VOICE, out('{"draft": "Thanks.", "sentiment": "negative"}'), AUTHORITY, LIMIT)
+    code, report = draft(REVIEW, VOICE, out('{"draft": "Thanks.", "sentiment": "negative", "tokens": 90}'), AUTHORITY, LIMIT)
     assert code == NOT_READ and "not defaulted to anything" in report
 
 
@@ -45,13 +45,13 @@ def test_a_missing_sentiment_is_an_inference_and_says_so():
 
 
 def test_a_commitment_the_authority_list_does_not_grant_is_refused():
-    code, report = draft(REVIEW, VOICE, out('{"draft": "We will refund you, Robin.", "sentiment": "negative", "confidence": 0.9}'), AUTHORITY, LIMIT)
+    code, report = draft(REVIEW, VOICE, out('{"draft": "We will refund you, Robin.", "sentiment": "negative", "confidence": 0.9, "tokens": 90}'), AUTHORITY, LIMIT)
     assert code == NO_MATCH and "UNAUTHORISED" in report and "refund" in report
 
 
 def test_a_second_call_about_the_same_review_reports_that_it_did_nothing():
     seen = {}
-    reply = '{"draft": "Thanks Robin.", "sentiment": "negative", "confidence": 0.8}'
+    reply = '{"draft": "Thanks Robin.", "sentiment": "negative", "confidence": 0.8, "tokens": 90}'
     first, _ = draft(REVIEW, VOICE, out(reply), AUTHORITY, LIMIT, seen)
     code, report = draft(REVIEW, VOICE, out(reply), AUTHORITY, LIMIT, seen)
     assert first == 0 and code == 0 and "NO ACTION" in report and "r-1" in report

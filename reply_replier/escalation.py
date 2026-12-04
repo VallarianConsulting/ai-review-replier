@@ -63,7 +63,7 @@ def from_rating(rating):
     """A star rating is not a sentiment. It is a signal that can be mapped, and the mapping must be named
     as an inference, never reported as if the text had been read."""
     if not isinstance(rating, int) or not (1 <= rating <= 5):
-        return NOT_READ, describe(NOT_READ, "a rating between 1 and 5", "the value is " + repr(rating))
+        return NO_MATCH, describe(NO_MATCH, "a rating between 1 and 5", "the value is " + repr(rating))
     label = "negative" if rating <= 2 else ("neutral" if rating == 3 else "positive")
     return 0, ("INFERRED from the rating only (" + str(rating) + " stars): " + label
                + " — this is a mapping, not a reading of the text")

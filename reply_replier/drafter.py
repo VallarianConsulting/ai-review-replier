@@ -59,13 +59,15 @@ def draft(review, voice, complete, authority, max_chars, seen=None):
     else:
         facts.append(("sentiment", 0, "not stated by the output; " + escalation.from_rating(review["star_rating"])[1]))
 
-    facts.append(("escalation", *escalation.match(review["text"], voice.get("escalation_triggers", []))))
-    facts.append(("claims", *claims.check(fields.get("draft"), {
+    code, line = escalation.match(review["text"], voice.get("escalation_triggers", []))
+    facts.append(("escalation", code, line))
+    code, line = claims.check(fields.get("draft"), {
         "author_name": review.get("author_name"),
         "business_name": review.get("business_name"),
         "recorded_actions": review.get("recorded_actions", []),
         "identifiers": [review.get("review_id")] + [review.get("timestamp")] + list(review.get("identifiers", [])),
-    }, authority, max_chars)))
+    }, authority, max_chars)
+    facts.append(("claims", code, line))
 
     tokens = fields.get("tokens")
     if isinstance(tokens, int):
@@ -80,4 +82,4 @@ def draft(review, voice, complete, authority, max_chars, seen=None):
 
 
 def _report(facts):
-    return "\n".join("[" + name + "] " + line for name, line in facts)
+    return "\n".join("[" + name + "] " + line for name, _code, line in facts)

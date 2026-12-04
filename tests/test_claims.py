@@ -9,7 +9,7 @@ LIMIT = 500
 
 def test_an_asserted_past_action_is_checked_against_the_record():
     code, out = check("Thanks Robin — we have refunded you for the order.", GIVEN, AUTHORITY, LIMIT)
-    assert code == 0 and "CHECKED" in out and "refunded" in out.lower()
+    assert code == 0 and "verified 'refunded' against the record" in out
 
 
 def test_an_action_that_the_record_does_not_show_is_refused_and_named():
@@ -44,7 +44,7 @@ def test_identifiers_are_only_restated_from_the_input():
                       GIVEN, AUTHORITY, LIMIT)
     assert code == NO_MATCH and "INVENTED-EMAIL" in out and "robin@example.com" in out
     assert "INVENTED-DATE" in out and "March 4" in out
-    assert "order rc-4412" in out and "INVENTED-ORDER-ID" not in out  # this one was in the input
+    assert "order rc-4412 is from the input" in out  # this one was in the input, so it is not invented
 
 
 def test_over_limit_is_refused_with_the_count_and_the_stated_limit():
