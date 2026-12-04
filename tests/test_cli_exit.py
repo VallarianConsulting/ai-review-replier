@@ -21,7 +21,7 @@ def write_text(tmp, name, value):
         fh.write(value)
 
 
-def base(tmp, monkeypatch):
+def base(tmp_path, monkeypatch):
     monkeypatch.setenv("REPLIER_MAX_CHARS", "500")
     monkeypatch.setenv("REPLIER_AUTHORITY", "refund")
     write_json(tmp_path, "review.json", {"review_id": "r-2", "star_rating": 2,
