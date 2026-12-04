@@ -49,7 +49,7 @@ def test_a_refused_claim_exits_two(tmp_path, monkeypatch, capsys):
                                     "text": "Friendly staff, quick service.",
                                     "business_name": "Harbor Coffee",
                                     "timestamp": "2026-02-11T09:00:00Z"})
-    write_text(tmp_path, "answer.txt", '{"draft": "We will credit your next visit.", "sentiment": "positive", "confidence": 0.9}')
+    write_text(tmp_path, "answer.txt", '{"draft": "We will credit your next visit.", "sentiment": "positive", "confidence": 0.9, "tokens": 110}')
     code = run.main(["run.py", str(tmp_path)])
     out = capsys.readouterr().out
     assert code == NO_MATCH and "UNAUTHORISED" in out
