@@ -62,7 +62,8 @@ reply_replier/  outcomes.py parse.py claims.py escalation.py inputs.py drafter.p
 run.py          reads a review, a voice configuration and a recorded answer, prints what each check says
 data/           synthetic sample input, the only files the CLI reads
 tests/          pytest, no network, no model, no key
-conftest.py     puts the repo root on sys.path so a clean clone runs without an install step
+conftest.py     puts the repo root on sys.path so plain `pytest` works from a clean clone without an
+                install step (`python3 -m pytest` works either way, because it adds the current directory)
 ```
 
 ## Run it
@@ -79,15 +80,19 @@ vary come from the environment (see `.env.example`).
 
 ## Test results
 
+From a clean clone on 2026-12-04, with no install and no key:
+
 ```
-$ python3 -m pytest -q
-45 passed in 0.10s
+$ pytest -q                 (plain, needs conftest.py)
+45 passed in 0.08s
+
+$ python3 -m pytest -q      (works either way)
+45 passed in 0.04s
 ```
 
-Run from a clean clone on 2026-12-04, with no install and no key. Each test asserts a decision: the two
-facts that must not share a code, the plain-text output that is not an answer, the name that was not
-supplied, the trigger that fires on a word and not on a substring, the negated trigger reported as
-considered-and-not-fired, and the CLI that exits with the weakest fact it printed.
+Each test asserts a decision: the two facts that must not share a code, the plain-text output that is not an
+answer, the name that was not supplied, the trigger that fires on a word and not on a substring, the negated
+trigger reported as considered-and-not-fired, and the CLI that exits with the weakest fact it printed.
 
 What the shipped sample data produces (`python3 run.py data/`, exit 3):
 
@@ -109,6 +114,18 @@ This check only sees the verbs in its list; a past action worded another way (fo
 The sample answer is not rejected as a whole. The refund is allowed, the customer's name is allowed, the
 invented name is refused, and two values are reported as never measured. That is the shape of the report this
 repo exists to produce.
+
+## Provenance
+
+This is a rewrite of a small drafter from an internal project, not a copy of it.
+
+Carried over: the parsing behaviour that actually matters — markdown fences, a trailing comma, typographic
+quotes, and non-JSON output.
+Changed on purpose: no SDK import and no schema library, so the tests run from a clean clone with nothing
+installed; no default confidence; no hardcoded model name; the client is an injected callable; and the report
+separates what was measured, what was refused, and what was only inferred. The tests are new.
+
+The original tests were mostly parser robustness. These tests assert decisions.
 
 ## What it is not
 
