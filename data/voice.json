@@ -1,0 +1,1 @@
+{"business_name": "Harbor Coffee", "tone": "warm-professional", "voice_examples": ["Thanks for visiting, and we are glad it went well.", "We appreciate the feedback and would like to put it right."], "do_rules": ["acknowledge the specific point the reviewer made"], "dont_rules": ["name staff", "describe internal procedures"], "escalation_triggers": ["lawyer", "sue"]}
