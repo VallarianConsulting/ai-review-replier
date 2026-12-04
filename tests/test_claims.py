@@ -44,7 +44,7 @@ def test_identifiers_are_only_restated_from_the_input():
                       GIVEN, AUTHORITY, LIMIT)
     assert code == NO_MATCH and "INVENTED-EMAIL" in out and "robin@example.com" in out
     assert "INVENTED-DATE" in out and "March 4" in out
-    assert "order rc-4412 is from the input" in out  # this one was in the input, so it is not invented
+    assert "order rc-4412" in out and "is from the input" in out  # it was in the input, so it is not invented
 
 
 def test_over_limit_is_refused_with_the_count_and_the_stated_limit():

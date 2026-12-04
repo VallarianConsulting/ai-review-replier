@@ -11,12 +11,12 @@ from reply_replier.outcomes import CONFIRMED, NO_MATCH, NOT_READ
 GOOD_ANSWER = '{"draft": "Thanks for the note — that is fair.", "sentiment": "negative", "confidence": 0.8, "tokens": 140}'
 
 
-def write_json(tmp, name, value):
+def write_json(tmp_path, name, value):
     with open(os.path.join(str(tmp), name), "w", encoding="utf-8") as fh:
         json.dump(value, fh)
 
 
-def write_text(tmp, name, value):
+def write_text(tmp_path, name, value):
     with open(os.path.join(str(tmp), name), "w", encoding="utf-8") as fh:
         fh.write(value)
 
@@ -28,7 +28,7 @@ def base(tmp_path, monkeypatch):
                                     "text": "A lawyer is on the line about the order.",
                                     "business_name": "Harbor Coffee",
                                     "timestamp": "2026-02-11T09:00:00Z"})
-    write_json(tmp, "voice.json", {"business_name": "Harbor Coffee", "tone": "warm-professional",
+    write_json(tmp_path, "voice.json", {"business_name": "Harbor Coffee", "tone": "warm-professional",
                                    "voice_examples": ["Thanks for visiting.", "We appreciate the feedback."],
                                    "do_rules": ["acknowledge the point"], "dont_rules": ["name staff"],
                                    "escalation_triggers": ["lawyer"]})
