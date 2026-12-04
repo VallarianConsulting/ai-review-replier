@@ -38,7 +38,7 @@ def test_a_missing_confidence_is_not_read_and_is_not_defaulted():
 
 
 def test_a_missing_sentiment_is_an_inference_and_says_so():
-    code, report = draft(REVIEW, VOICE, out('{"draft": "Thanks.", "confidence": 0.7}'), AUTHORITY, LIMIT)
+    code, report = draft(REVIEW, VOICE, out('{"draft": "Thanks.", "confidence": 0.7, "tokens": 90}'), AUTHORITY, LIMIT)
     assert code == 0
     assert "not stated by the output" in report and "INFERRED from the rating only (2 stars)" in report
     assert "MODEL-SAID" not in report

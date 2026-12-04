@@ -24,7 +24,7 @@ def write_text(tmp, name, value):
 def base(tmp, monkeypatch):
     monkeypatch.setenv("REPLIER_MAX_CHARS", "500")
     monkeypatch.setenv("REPLIER_AUTHORITY", "refund")
-    write_json(tmp, "review.json", {"review_id": "r-2", "star_rating": 2,
+    write_json(tmp_path, "review.json", {"review_id": "r-2", "star_rating": 2,
                                     "text": "A lawyer is on the line about the order.",
                                     "business_name": "Harbor Coffee",
                                     "timestamp": "2026-02-11T09:00:00Z"})
@@ -32,7 +32,7 @@ def base(tmp, monkeypatch):
                                    "voice_examples": ["Thanks for visiting.", "We appreciate the feedback."],
                                    "do_rules": ["acknowledge the point"], "dont_rules": ["name staff"],
                                    "escalation_triggers": ["lawyer"]})
-    write_text(tmp, "answer.txt", GOOD_ANSWER)
+    write_text(tmp_path, "answer.txt", GOOD_ANSWER)
 
 
 def test_control_every_fact_is_present_and_the_exit_is_zero(tmp_path, monkeypatch, capsys):
@@ -45,11 +45,11 @@ def test_control_every_fact_is_present_and_the_exit_is_zero(tmp_path, monkeypatc
 
 def test_a_refused_claim_exits_two(tmp_path, monkeypatch, capsys):
     base(tmp_path, monkeypatch)
-    write_json(tmp, "review.json", {"review_id": "r-3", "star_rating": 4,
+    write_json(tmp_path, "review.json", {"review_id": "r-3", "star_rating": 4,
                                     "text": "Friendly staff, quick service.",
                                     "business_name": "Harbor Coffee",
                                     "timestamp": "2026-02-11T09:00:00Z"})
-    write_text(tmp, "answer.txt", '{"draft": "We will credit your next visit.", "sentiment": "positive", "confidence": 0.9}')
+    write_text(tmp_path, "answer.txt", '{"draft": "We will credit your next visit.", "sentiment": "positive", "confidence": 0.9}')
     code = run.main(["run.py", str(tmp_path)])
     out = capsys.readouterr().out
     assert code == NO_MATCH and "UNAUTHORISED" in out
@@ -66,7 +66,7 @@ def test_the_fact_the_cli_prints_itself_is_counted_like_any_other(tmp_path, monk
 
 def test_an_unmeasurable_field_exits_three_even_when_other_facts_are_clean(tmp_path, monkeypatch, capsys):
     base(tmp_path, monkeypatch)
-    write_text(tmp, "answer.txt", '{"draft": "Thanks.", "sentiment": "positive"}')  # no confidence
+    write_text(tmp_path, "answer.txt", '{"draft": "Thanks.", "sentiment": "positive"}')  # no confidence
     code = run.main(["run.py", str(tmp_path)])
     out = capsys.readouterr().out
     assert code == NOT_READ and "not defaulted" in out

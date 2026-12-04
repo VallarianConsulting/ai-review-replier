@@ -81,8 +81,13 @@ def check(reply, given, authority, max_chars):
     if len(text) > max_chars:
         refusals.append("OVER-LIMIT: " + str(len(text)) + " characters against a stated limit of " + str(max_chars))
 
-    if refusals:
-        return NO_MATCH, ("REFUSED " + str(len(refusals)) + "\n" + "\n".join(refusals) + "\n" + OUTSIDE_VOCABULARY)
+    report = ["CHECKED - " + str(len(verified)) + " from the input, " + str(len(refusals)) + " refused"]
     if verified:
-        return 0, "CHECKED - " + "; ".join(verified)
-    return 0, "CHECKED - nothing asserted beyond what the input contains; " + OUTSIDE_VOCABULARY
+        report.append("VERIFIED: " + "; ".join(verified))
+    if refusals:
+        report.append("REFUSED " + str(len(refusals)))
+        report.extend(refusals)
+    if not verified and not refusals:
+        report.append("nothing asserted beyond what the input contains")
+    report.append(OUTSIDE_VOCABULARY)
+    return (NO_MATCH if refusals else 0), "\n".join(report)
